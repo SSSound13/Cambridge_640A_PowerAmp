@@ -21,5 +21,14 @@
     2.65,
     3.25
   ],
-  "support_reduction_percent": 73.3
+  "support_reduction_percent": 73.3,
+  "roundtrip_3mf_without_external_settings": {
+    "passed": true,
+    "support_type": "normal(manual)",
+    "wall_generator": "arachne",
+    "bridge_groups": 4,
+    "support_groups": 7,
+    "estimated_time": "8m 49s",
+    "filament_g": 1.7
+  }
 }

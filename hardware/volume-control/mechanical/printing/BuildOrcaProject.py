@@ -37,5 +37,22 @@ cmd=[exe,'--load-settings',str(base/'printer.json')+';'+str(out/'process.json'),
 p=subprocess.run(cmd,capture_output=True,timeout=120);print('exit',p.returncode);print(p.stdout.decode('utf-8','replace')[-1000:]);g=(out/'plate_1.gcode').read_text();print(collections.Counter(re.findall(r';TYPE:(.+)',g)));print(g[-400:])
 
 if p.returncode: raise SystemExit(p.returncode)
-shutil.copyfile(out/'SupportFrame_PLA_Bridges.3mf',base/'SupportFrame_PLA_AD5MPro.3mf')
+# The CLI omits most dirty keys when loading flattened JSON under a system
+# preset name. The GUI then replaces those values with the installed defaults.
+# Mark the explicitly supplied settings as project overrides for all 3 presets.
+with zipfile.ZipFile(out/'SupportFrame_PLA_Bridges.3mf') as z:
+    project_files = {name: z.read(name) for name in z.namelist()}
+project_config = json.loads(project_files['Metadata/project_settings.config'])
+metadata_keys = {'type', 'name', 'from', 'instantiation', 'version', 'inherits',
+                 'print_settings_id', 'printer_settings_id', 'filament_settings_id',
+                 'compatible_printers', 'compatible_printers_condition'}
+project_config['different_settings_to_system'] = [
+    ';'.join(sorted(set(json.loads((base / filename).read_text()))
+                    .intersection(project_config).difference(metadata_keys)))
+    for filename in ('process.json', 'filament.json', 'printer.json')
+]
+project_files['Metadata/project_settings.config'] = json.dumps(project_config, indent=2).encode()
+with zipfile.ZipFile(base/'SupportFrame_PLA_AD5MPro.3mf', 'w', zipfile.ZIP_DEFLATED) as z:
+    for name, data in project_files.items():
+        z.writestr(name, data)
 shutil.copyfile(out/'plate_1.gcode',base/'plate_1.gcode')
