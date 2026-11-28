@@ -1,0 +1,25 @@
+{
+  "new_support_filament_mm": 36.91093,
+  "old_support_filament_mm": 138.00225,
+  "bridge_layers": [
+    3.0
+  ],
+  "max_acceleration": 3000.0,
+  "bridge_speeds": [
+    30.0
+  ],
+  "layer_height_mm": 0.2,
+  "max_free_straight_span_mm": 13.908,
+  "support_islands": 7,
+  "support_top_z_mm": 2.4,
+  "first_bridge_z_mm": 3.0,
+  "bridge_extrusion_height_mm": 0.4,
+  "bridge_to_support_gap_mm": 0.2,
+  "normal_wall_loops": 4,
+  "bridge_band_wall_loops": 1,
+  "bridge_band_z_mm": [
+    2.65,
+    3.25
+  ],
+  "support_reduction_percent": 73.3
+}

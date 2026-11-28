@@ -1,0 +1,25 @@
+{
+  "step_valid": true,
+  "solid_count": 1,
+  "pilot_bores_clear_volume_mm3": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "STL_units": "mm",
+  "STL_triangles": 1300,
+  "STL_bounds_mm": [
+    [
+      0.09999999403953552,
+      0.8788111209869385,
+      0.0
+    ],
+    [
+      45.0,
+      43.676109313964844,
+      8.0
+    ]
+  ],
+  "print_mesh": "SupportFrame_PrintTopDown.stl: rotated 180 degrees around X and translated +8 mm Z; all four originally upper bearing faces lie on print bed",
+  "native_features": "Four editable post extrusions plus one connecting-rib extrusion; suppress last feature to return to four bodies."
+}

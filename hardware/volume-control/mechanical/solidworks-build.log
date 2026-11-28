@@ -1,0 +1,12 @@
+H1_height_7p43_base_0p57 centre_mm=7,5,40,176108 bottom_z_mm=0,57 height_mm=7,43 pilot_mm=2,2
+H2_height_7p43_base_0p57 centre_mm=3,75,3,876108 bottom_z_mm=0,57 height_mm=7,43 pilot_mm=2,2
+H3_height_8p00_base_0p00 centre_mm=42,40,176108 bottom_z_mm=0 height_mm=8 pilot_mm=2,2
+S4_plain_support_7p43 centre_mm=22,5,10,176108 bottom_z_mm=0,57 height_mm=7,43 pilot_mm=0
+BODY H2_height_7p43_base_0p57 bbox_m=0,0007499999999999998,0,000876108,0,00057,0,00675,0,006876108000000001,0,008
+BODY S4_plain_support_7p43 bbox_m=0,0195,0,0071761080000000005,0,00057,0,0255,0,013176107999999999,0,008
+BODY H1_height_7p43_base_0p57 bbox_m=0,0045000000000000005,0,037176108,0,00057,0,010499999999999999,0,043176108000000005,0,008
+BODY H3_height_8p00_base_0p00 bbox_m=0,039,0,037176108,0,0,045000000000000005,0,043176108000000005,0,008
+FINAL: one connected solid; suppress Connecting_ribs feature for four separate posts
+saved SupportFrame.SLDPRT warnings=0
+saved SupportFrame.step warnings=0
+saved SupportFrame.stl warnings=0

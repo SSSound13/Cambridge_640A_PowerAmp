@@ -1,0 +1,49 @@
+{
+  "units": "mm",
+  "origin": "repair lower-left corner in plan; X across depth, Y toward balance end, Z upward; factory top Z=0",
+  "adapter_top_z": 8.5,
+  "adapter_bottom_z": 8.0,
+  "repair_effective_top_z": 0.57,
+  "repair_nominal_thickness": 0.5,
+  "repair_bottom_z": 0.07,
+  "height_difference": 0.57,
+  "outer_diameter": 6.0,
+  "pilot_diameter": 2.2,
+  "material": "PLA",
+  "screw_diameter": 2.7,
+  "screw_length_under_head": 4.0,
+  "fixing": "one screw from each side; no modelled internal thread",
+  "supports": {
+    "H1": {
+      "x": 7.5,
+      "y": 40.176108,
+      "z": 0.57,
+      "height": 7.43
+    },
+    "H3": {
+      "x": 42.0,
+      "y": 40.176108,
+      "z": 0,
+      "height": 8
+    },
+    "H2": {
+      "x": 3.75,
+      "y": 3.876108000000002,
+      "z": 0.57,
+      "height": 7.43
+    },
+    "S4": {
+      "x": 22.5,
+      "y": 10.176108,
+      "z": 0.57,
+      "height": 7.43,
+      "solid_without_hole": true
+    }
+  },
+  "assumptions": [
+    "Effective repair stack height 0.57 mm includes nominal 0.5 mm repair PCB plus 0.07 mm installation allowance, inferred from requested height difference.",
+    "Factory PCB thickness is unknown; it is omitted from the placement model. Lower screws must be checked against actual combined lower board thickness.",
+    "Pilot 2.2 mm is an initial PLA print trial, not a validated screw specification."
+  ],
+  "construction": "One connected solid: four post features plus suppressible connecting-rib feature"
+}
