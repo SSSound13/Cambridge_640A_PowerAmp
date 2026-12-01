@@ -1,0 +1,25 @@
+{
+  "orientation": "large insert bosses down; native orientation, translate Z +8.5 mm",
+  "layer_height_mm": 0.2,
+  "manual_enforcer_volumes": 27,
+  "bridge_layers_mm": [
+    2.2,
+    8.8,
+    9.2,
+    12.0
+  ],
+  "max_free_straight_span_by_layer_mm": {
+    "2.2": 15.137,
+    "8.8": 2.044,
+    "9.2": 3.404,
+    "12.0": 14.075
+  },
+  "max_acceleration_mm_s2": 3000.0,
+  "bridge_speeds_mm_s": [
+    30.0
+  ],
+  "roundtrip_3mf_without_external_settings_passed": true,
+  "estimated_time": "22m 20s",
+  "total_filament_g": 4.22,
+  "geometry_status": "Trial insert socket diameter 5.0 and insert length 5.5 mm; user to measure inserts"
+}
