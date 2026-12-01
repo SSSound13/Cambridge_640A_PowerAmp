@@ -1,0 +1,31 @@
+{
+  "step_valid": true,
+  "solid_count": 1,
+  "passage_diameter_mm": 3.4,
+  "bore_obstruction_mm3": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "socket_obstruction_mm3": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "board_intersection_mm3": {
+    "main": 0.0,
+    "repair": 0.0
+  },
+  "main_board_thickness_mm": 1.5,
+  "repair_stack_mm": 0.57,
+  "insert_outer_diameter_provisional_mm": 5.5,
+  "insert_length_provisional_mm": 5.5,
+  "socket_diameter_provisional_mm": 5.0,
+  "lower_boss_outer_diameter_mm": 9.5,
+  "lower_boss_bottom_z_mm": -8.5,
+  "front_edge_assumed_x_mm": 0,
+  "front_bridge_clearance_mm": 0.6,
+  "solder_clearance_under_ribs_mm": 3.0,
+  "insertion_path_verified": false,
+  "complete_factory_board_components_verified": false
+}
