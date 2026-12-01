@@ -9,7 +9,7 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.StlAPI import StlAPI_Writer
 from OCP.gp import gp_Trsf
 r=STEPControl_Reader();r.ReadFile(str(base.parent/'SupportFrame_M3_DRAFT.step'));r.TransferRoots()
-t=gp_Trsf();t.SetValues(1,0,0,0,0,1,0,0,0,0,1,8.5)
+t=gp_Trsf();t.SetValues(1,0,0,0,0,1,0,0,0,0,1,11)
 shape=BRepBuilderAPI_Transform(r.OneShape(),t,True).Shape();BRepMesh_IncrementalMesh(shape,.025,False,.15,True)
 w=StlAPI_Writer();w.ASCIIMode=False;w.Write(shape,str(out/'frame.stl'))
 subprocess.run([exe,'--export-3mf',str(out/'template.3mf'),str(out/'frame.stl')],check=True)
@@ -24,10 +24,10 @@ cfg=E.fromstring(files['Metadata/model_settings.config']);obj=cfg.find('object')
 # Original top ribs plus the two new front returns, then lower ribs and S4 junction.
 top=[(10,42.676108),(24.75,42.676108),(39.5,42.676108),(.9,33.876108),(.9,20.876108),(.9,7.876108),(32.25,25.176108),(-2.1,3.876108),(-2.1,40.176108)]
 lower=[(24.75,42.676108),(.9,33.876108),(.9,20.876108),(.9,7.876108),(32.25,25.176108),(22.5,10.176108)]
-points=[(x,y,11.65,12.05,1.4,1.4) for x,y in top]+[(x,y,1.9,2.3,1.4,1.4) for x,y in lower]
+points=[(x,y,14.15,14.55,1.4,1.4) for x,y in top]+[(x,y,1.9,2.3,1.4,1.4) for x,y in lower]
 # Large lower bosses stand on the bed. Support only the smaller upper posts locally.
 import math
-for x,y,z0 in [(7.5,40.176108,9.07),(3.75,3.876108,9.07),(42,40.176108,8.5),(22.5,10.176108,9.07)]:
+for x,y,z0 in [(7.5,40.176108,11.57),(3.75,3.876108,11.57),(42,40.176108,11),(22.5,10.176108,11.57)]:
     for angle in [0,120,240]:
         points.append((x+2.3*math.cos(math.radians(angle)),y+2.3*math.sin(math.radians(angle)),z0-.1,z0+.3,.8,.8))
 for i,(x,y,z0,z1,rx,ry) in enumerate(points,3):
@@ -50,7 +50,7 @@ files['3D/3dmodel.model']=E.tostring(m,encoding='utf-8',xml_declaration=True,sho
 files.pop('3D/_rels/3dmodel.model.rels',None);files.pop(meshpath,None)
 # One wall only on the three initial bridge bands; four walls everywhere else.
 ranges=E.Element('objects');ob=E.SubElement(ranges,'object',id='1')
-for z0,z1 in [(1.9,2.5),(8.4,9.6),(11.65,12.25)]:
+for z0,z1 in [(1.9,2.5),(10.9,12.1),(14.15,14.75)]:
     rr=E.SubElement(ob,'range',min_z=str(z0),max_z=str(z1))
     E.SubElement(rr,'option',opt_key='layer_height').text='0.2'
     E.SubElement(rr,'option',opt_key='wall_loops').text='1'
@@ -78,7 +78,7 @@ project_config['different_settings_to_system'] = [
     for filename in ('process.json', 'filament.json', 'printer.json')
 ]
 project_files['Metadata/project_settings.config'] = json.dumps(project_config, indent=2).encode()
-with zipfile.ZipFile(base/'M3_Clamp_BossesDown_PLA.3mf', 'w', zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(base/'M3_Clamp_D4p6_L8_PLA.3mf', 'w', zipfile.ZIP_DEFLATED) as z:
     for name, data in project_files.items():
         z.writestr(name, data)
 shutil.copyfile(out/'plate_1.gcode',base/'plate_1.gcode')

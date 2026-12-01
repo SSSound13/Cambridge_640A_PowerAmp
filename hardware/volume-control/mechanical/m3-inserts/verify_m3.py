@@ -36,8 +36,8 @@ def overlap(s):
 centers = [(7.5, 40.176108), (3.75, 3.876108), (42, 40.176108)]
 bores, sockets = [], []
 for x, y in centers:
-    bores.append(overlap(BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x,y,-8.6),gp_Dir(0,0,1)),1.699,16.7).Shape()))
-    sockets.append(overlap(BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x,y,-8.5),gp_Dir(0,0,1)),2.499,5.499).Shape()))
+    bores.append(overlap(BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x,y,-11.1),gp_Dir(0,0,1)),1.699,19.2).Shape()))
+    sockets.append(overlap(BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x,y,-11),gp_Dir(0,0,1)),2.299,7.999).Shape()))
 assert max(bores+sockets) < 1e-5, (bores, sockets)
 # The main board front edge is provisionally X=0. Test the whole local board
 # slab conservatively, including areas not covered by the repair overlay.
@@ -49,10 +49,10 @@ report = dict(step_valid=True, solid_count=count, passage_diameter_mm=3.4,
               bore_obstruction_mm3=bores, socket_obstruction_mm3=sockets,
               board_intersection_mm3=slabs, main_board_thickness_mm=1.5,
               repair_stack_mm=.57, insert_outer_diameter_provisional_mm=5.5,
-              insert_length_provisional_mm=5.5, socket_diameter_provisional_mm=5.0,
-              lower_boss_outer_diameter_mm=9.5, lower_boss_bottom_z_mm=-8.5,
+              socket_depth_mm=8.0, socket_diameter_mm=4.6,
+              lower_boss_outer_diameter_mm=9.5, lower_boss_bottom_z_mm=-11,
               front_edge_assumed_x_mm=0, front_bridge_clearance_mm=.6,
-              solder_clearance_under_ribs_mm=3.0,
+              solder_clearance_under_ribs_mm=5.5,
               insertion_path_verified=False, complete_factory_board_components_verified=False)
 (base/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
