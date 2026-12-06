@@ -21,7 +21,7 @@ jobs:
       - name: Install Markdown renderer
         run: python -m pip install 'markdown2>=2.5,<3'
       - name: Build Russian and English pages
-        run: python scripts/build_site.py
+        run: python AI/scripts/build_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

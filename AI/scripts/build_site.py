@@ -3,25 +3,39 @@ from pathlib import Path,PurePosixPath
 import re,shutil,html,os,posixpath
 from urllib.parse import urlsplit,unquote
 import markdown2
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'_site'
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'_site'
 BASE=os.environ.get('PAGES_BASE_PATH','/Cambridge_640A_PowerAmp').rstrip('/')
 REPO='https://github.com/SSSound13/Cambridge_640A_PowerAmp'
+PROJECT='KiCad Project'
+PRODUCTION=PROJECT+'/production'
 
 def destination(path):
  if path=='README.md':return 'index.html'
  if path=='README.en.md':return 'en/index.html'
+ # Keep existing public download and documentation URLs after moving the source files.
+ if path.startswith(PROJECT+'/archives/'):
+  path='doc/v2/'+path.removeprefix(PROJECT+'/archives/')
+ elif path.startswith(PROJECT+'/'):
+  path=path.removeprefix(PROJECT+'/')
+ elif path.startswith('doc/BOM.'):
+  path=path.removeprefix('doc/')
+ if not path.endswith('.md'):return path
  return str(PurePosixPath(path).with_suffix('.html'))
 
 def link(path):return BASE+'/'+destination(path)
 
 def build():
  if OUT.exists():shutil.rmtree(OUT)
- OUT.mkdir();shutil.copytree(ROOT/'site/assets',OUT/'assets')
- for d in ['doc','production']:
-  shutil.copytree(ROOT/d,OUT/d,ignore=shutil.ignore_patterns('*.md'))
- for pattern in ['*.kicad_*','*.csv','*.xlsx','*.json','*.zip']:
-  for p in ROOT.glob(pattern):shutil.copy2(p,OUT/p.name)
- pages=[ROOT/'README.md',ROOT/'README.en.md',ROOT/'BOM.md',ROOT/'BOM.en.md',*sorted((ROOT/'doc').rglob('*.md')),*sorted((ROOT/'production').rglob('*.md'))]
+ OUT.mkdir();shutil.copytree(ROOT/'AI/site/assets',OUT/'assets')
+ for d in ['doc',PRODUCTION,PROJECT+'/archives']:
+  for source in (ROOT/d).rglob('*'):
+   if source.is_file() and source.suffix!='.md':
+    dest=OUT/destination(source.relative_to(ROOT).as_posix())
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(source,dest)
+ for source in (ROOT/PROJECT).glob('*.kicad_*'):
+  shutil.copy2(source,OUT/source.name)
+ pages=[ROOT/'README.md',ROOT/'README.en.md',*sorted((ROOT/'doc').rglob('*.md')),*sorted((ROOT/PRODUCTION).rglob('*.md'))]
  for source in pages:
   rel=source.relative_to(ROOT).as_posix();en='.en.md' in source.name;lang='en' if en else 'ru'
   rendered=markdown2.markdown(source.read_text(),extras=['tables','fenced-code-blocks','header-ids','strike'])
@@ -34,19 +48,19 @@ def build():
    if parts.scheme or parts.netloc:return m.group()
    if not parts.path:return m.group()
    path=posixpath.normpath(posixpath.join(posixpath.dirname(rel),unquote(parts.path)))
-   if path.endswith('.md'):path=destination(path)
+   path=destination(path)
    url=BASE+'/'+path+('?' + parts.query if parts.query else '')+('#'+parts.fragment if parts.fragment else '')
    return attr+'="'+html.escape(url,quote=True)+'"'
   rendered=re.sub(r'(href|src)="([^"]+)"',rewrite,rendered)
   rendered=re.sub(r'<table>(.*?)</table>',r'<div class="table-wrap" tabindex="0"><table>\1</table></div>',rendered,flags=re.S)
   labels=['Fabrication','Parts list','Assembly','Wiring','First power-up'] if en else ['Производство','Перечень деталей','Сборка платы','Подключение','Первое включение']
-  routes=['production/README','BOM','doc/assembly-notes/README','doc/v2/WIRING','doc/v2/FIRST_POWER_UP_V2']
+  routes=[PRODUCTION+'/README','doc/BOM','doc/assembly-notes/README','doc/v2/WIRING','doc/v2/FIRST_POWER_UP_V2']
   nav=''.join(f'<a href="{link(p+(".en" if en else "")+".md")}"'+(' aria-current="page"' if rel==p+('.en' if en else '')+'.md' else '')+f'>{label}</a>' for p,label in zip(routes,labels))
   headings=re.findall(r'<h2 id="([^"]+)">(.*?)</h2>',rendered,re.S)
   toc='<details class="toc"><summary>'+('On this page' if en else 'На этой странице')+'</summary><ul>'+''.join('<li><a href="#'+i+'">'+t+'</a></li>' for i,t in headings)+'</ul></details>' if headings else ''
   home=rel in ['README.md','README.en.md']
   if home:
-   downloads='<div class="download-strip"><a href="'+BASE+'/production/Cambridge_640A_PowerAmp_production.zip">'+('Download Gerber + drill ZIP' if en else 'Скачать Gerber + сверловку')+'</a><a href="'+link('doc/assembly-notes/README'+('.en' if en else '')+'.md')+'">'+('Assembly documents' if en else 'Документы по сборке')+'</a><a href="'+REPO+'">GitHub ↗</a></div>'
+   downloads='<div class="download-strip"><a href="'+link(PRODUCTION+'/Cambridge_640A_PowerAmp_production.zip')+'">'+('Download Gerber + drill ZIP' if en else 'Скачать Gerber + сверловку')+'</a><a href="'+link('doc/assembly-notes/README'+('.en' if en else '')+'.md')+'">'+('Assembly documents' if en else 'Документы по сборке')+'</a><a href="'+REPO+'">GitHub ↗</a></div>'
    at=rendered.find('</h1>')+5;rendered=rendered[:at]+downloads+toc+rendered[at:]
   else:
    at=rendered.find('</h1>')+5;rendered=rendered[:at]+toc+rendered[at:]

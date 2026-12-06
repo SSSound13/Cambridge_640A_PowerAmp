@@ -1,6 +1,6 @@
 # Board assembly — current revision
 
-[Русский](README.md) · [Project overview](../../README.en.md) · [BOM](../../BOM.en.md)
+[Русский](README.md) · [Project overview](../../README.en.md) · [BOM](../BOM.en.md)
 
 All placement maps and wiring documents have been rebuilt from the current PCB and BOM. Maps use the actual footprint coordinates, rotations, F.Fab outlines and pad numbers in `640A_PowerAmp.kicad_pcb`, without copper tracks or zones. The old maps dated 5 November 2026 have been removed.
 
@@ -36,4 +36,4 @@ Before power-up, check polarity, solder bridges, heatsink insulation, wiring and
 
 ## Source data and regeneration
 
-The [manifest](source.json) records PCB/BOM SHA-256 hashes, coordinates, pad locations and stage membership. Run `python scripts/build_assembly_docs.py` from the repository root. It requires Python, ReportLab, PyMuPDF and DejaVu Sans. These maps describe the current source PCB; previously manufactured boards may have different geometry.
+The [manifest](source.json) records PCB/BOM SHA-256 hashes, coordinates, pad locations and stage membership. Run `python AI/scripts/build_assembly_docs.py` from the repository root. It requires Python, ReportLab, PyMuPDF and DejaVu Sans. These maps describe the current source PCB; previously manufactured boards may have different geometry.

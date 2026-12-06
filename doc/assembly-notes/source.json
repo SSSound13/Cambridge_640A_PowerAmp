@@ -2,7 +2,7 @@
   "date": "2026-11-16",
   "pcb_sha256": "51df31890b00e22fb43f9d16581166f363889a45a50af2e36c3e6d4545bbe497",
   "bom_sha256": "ad8f862a3d514494d2275c515fa9c46c55c9033bb0a2da62386f4450a0bec29a",
-  "generator": "scripts/build_assembly_docs.py",
+  "generator": "AI/scripts/build_assembly_docs.py",
   "geometry": "PCB F.Fab outlines, pad centres, current reference positions; no tracks or zones",
   "steps": {
     "1": [

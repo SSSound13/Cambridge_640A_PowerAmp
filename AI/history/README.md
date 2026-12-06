@@ -10,9 +10,9 @@
 
 - [Ход работы и согласованные изменения](input-board-repair/working-notes.md).
 - [Проектирование ремонтной платы](input-board-repair/design-notes/repair-design-history.md) и [переходника ALPS](input-board-repair/design-notes/adapter-design-history.md).
-- [Прежнее полное описание модуля](input-board-repair/module-notes.md), включая геометрию, ручную разводку, отверстия и промежуточные проверки. [Текущий проект](../../projects/input-board-repair/README.md).
+- [Прежнее полное описание модуля](input-board-repair/module-notes.md), включая геометрию, ручную разводку, отверстия и промежуточные проверки. [Текущий проект](../../KiCad%20Project/input-board-repair/README.md).
 
 ## Электронная громкость и тембр
 
-- [Проверка соединений опытной схемы R3](volume-and-tone/prototype-r3-review.md). Упомянутые в записи отчёты лежат в [каталоге проверки R3](../../research/volume-and-tone/prototype-r3/verification/).
+- [Проверка соединений опытной схемы R3](volume-and-tone/prototype-r3-review.md). Упомянутые в записи отчёты лежат в [каталоге проверки R3](../../research/volume-and-tone/prototype-r3/verification).
 - [Статья, расчёты и исходники исследования](../../research/volume-and-tone/README.md).

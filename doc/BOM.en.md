@@ -1,6 +1,6 @@
 # Bill of materials — current Cambridge 640A revision
 
-[Русский](BOM.md) · [Project overview](README.en.md) · [Source CSV, Russian](BOM.csv) · [Excel, Russian](BOM.xlsx)
+[Русский](BOM.md) · [Project overview](../README.en.md) · [Source CSV, Russian](BOM.csv) · [Excel, Russian](BOM.xlsx)
 
 Generated from the same authoritative BOM.csv. **+ means added relative to the factory board**; replacements and larger footprints are not marked as additions. The PCB has 283 positions: 274 fitted components, 2 DNP positions and 7 pads without purchased parts. NT1–NT3 are board copper. Mating connector parts are counted separately.
 
@@ -109,4 +109,4 @@ R88 is 1/4 W; R53/R64/R67/R103 are 1/8 W per the factory BOM, page 23. R68/R116 
 - Mount R44/R50 about 3 mm above the board.
 - R122/R123: 47 ohm is the starting snubber value for measurement-based adjustment.
 - J4 reaches PGND through R97 47 ohm in parallel with C31 100 nF; do not bypass this network.
-- [Assembly sequence](doc/assembly-notes/README.en.md) · [First power-up](doc/v2/FIRST_POWER_UP_V2.en.md).
+- [Assembly sequence](assembly-notes/README.en.md) · [First power-up](v2/FIRST_POWER_UP_V2.en.md).

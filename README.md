@@ -18,9 +18,11 @@
 
 ## Файлы проекта
 
-- [Перечень деталей — одна таблица BOM](BOM.md) · [скачать Excel](https://github.com/SSSound13/Cambridge_640A_PowerAmp/raw/refs/heads/main/BOM.xlsx).
-- [Проект KiCad ZIP](doc/v2/routing-review/Cambridge640A_routing_review.zip) · [открыть KiCad-проект](640A_PowerAmp.kicad_pro). Нужен KiCad 10 или новее.
-- [Gerber и сверловка — ZIP для производства](production/Cambridge_640A_PowerAmp_production.zip) · [Параметры изготовления](production/README.md).
+Исходники платы, библиотеки, модели и файлы для заказа собраны в каталоге **KiCad Project**. Перечень деталей и инструкции по сборке находятся в **doc**.
+
+- [Перечень деталей — одна таблица BOM](doc/BOM.md) · [скачать Excel](doc/BOM.xlsx).
+- [Проект KiCad ZIP](KiCad%20Project/archives/routing-review/Cambridge640A_routing_review.zip) · [открыть KiCad-проект](KiCad%20Project/640A_PowerAmp.kicad_pro). Нужен KiCad 10 или новее.
+- [Gerber и сверловка — ZIP для производства](KiCad%20Project/production/Cambridge_640A_PowerAmp_production.zip) · [Параметры изготовления](KiCad%20Project/production/README.md).
 - [Четыре слоя и принципы разводки](#все-четыре-слоя-платы) · [все слои PDF](doc/v2/routing-review/routing-review.pdf).
 - [Подключение проводов](doc/v2/WIRING.md).
 - [Первое включение и настройка](doc/v2/FIRST_POWER_UP_V2.md) · [PDF](doc/v2/FIRST_POWER_UP_V2.pdf).
@@ -40,7 +42,7 @@
 
 ## План размещения компонентов
 
-Вид со стороны компонентов, выходные SAP15 — сверху. Позиционные обозначения позволяют найти детали по [BOM](BOM.md). На монтажном виде показаны только контуры и обозначения компонентов, без медных дорожек и полигонов. Это план предыдущей ревизии; актуальное размещение — в KiCad-проекте.
+Вид со стороны компонентов, выходные SAP15 — сверху. Позиционные обозначения позволяют найти детали по [BOM](doc/BOM.md). На монтажном виде показаны только контуры и обозначения компонентов, без медных дорожек и полигонов. Это план предыдущей ревизии; актуальное размещение — в KiCad-проекте.
 
 [![План размещения компонентов — вид сверху](doc/v2/layer-plans/components.png)](doc/v2/layer-plans/components.svg)
 
@@ -124,9 +126,9 @@
 ## Источники и файлы
 
 - [Сервис-мануал Cambridge Azur 640A V1 AP14676/1](doc/Cambridge_Azur_640A_V1_Service_Manual_AP14676-1.pdf): заводская схема, монтажный рисунок основной платы и BOM; список 19 LK — печатная стр. 25.
-- [Текущая PCB](640A_PowerAmp.kicad_pcb), [схема](640A_PowerAmp.kicad_sch), [BOM](BOM.md).
-- [Проверка текущей геометрии и измерительных точек](doc/v2/validation/current_board.json); [посадки и детали](BOM.md).
-- [Контрольная сумма PCB и послойных файлов](doc/v2/layer-plans/source.json). Послойные PDF/SVG соответствуют текущей PCB; исходный экспорт выполнен KiCad 10.0.8. План компонентов и верхняя медь разделены на отдельные виды; их PDF и PNG подготовлены из SVG, происхождение указано в source.json. [Производственный комплект Gerber и сверловки](production/README.md).
+- [Текущая PCB](KiCad%20Project/640A_PowerAmp.kicad_pcb), [схема](KiCad%20Project/640A_PowerAmp.kicad_sch), [BOM](doc/BOM.md).
+- [Проверка текущей геометрии и измерительных точек](doc/v2/validation/current_board.json); [посадки и детали](doc/BOM.md).
+- [Контрольная сумма PCB и послойных файлов](doc/v2/layer-plans/source.json). Послойные PDF/SVG соответствуют текущей PCB; исходный экспорт выполнен KiCad 10.0.8. План компонентов и верхняя медь разделены на отдельные виды; их PDF и PNG подготовлены из SVG, происхождение указано в source.json. [Производственный комплект Gerber и сверловки](KiCad%20Project/production/README.md).
 
 ## Что изменили относительно заводской платы и зачем
 

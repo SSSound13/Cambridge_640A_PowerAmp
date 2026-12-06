@@ -15,7 +15,7 @@ Identify contacts by the numbers on the PCB. The wire-entry view and the mating-
 
 Viewed from above with the output transistors at the top: CN20 runs **1–2–3 from top to bottom**; CN21 runs **3–2–1 from left to right**. The square pad identifies pin 1. J4 connects to the chassis through the intended R97/C31 network; do not replace it with a direct PGND-to-chassis connection.
 
-[Current connector map](../assembly-notes/640A_power_connector_wire_colors.png) · [Wiring PDF, Russian](../640A_PowerAmp_v2_wiring.pdf) · [Parts and mating housings](../../BOM.en.md)
+[Current connector map](../assembly-notes/640A_power_connector_wire_colors.png) · [Wiring PDF, Russian](../640A_PowerAmp_v2_wiring.pdf) · [Parts and mating housings](../BOM.en.md)
 
 ## Harness assembly
 

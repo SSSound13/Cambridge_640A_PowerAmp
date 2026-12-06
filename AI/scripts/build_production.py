@@ -1,12 +1,13 @@
 """Export and validate the fabrication package with KiCad 10 (KICAD_CLI override supported)."""
 from pathlib import Path
 import os,subprocess,hashlib,json,zipfile,re
-ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'production'
+ROOT=Path(__file__).resolve().parents[2]
+PROJECT=ROOT/'KiCad Project'
+OUT=PROJECT/'production'
 CLI=os.environ.get('KICAD_CLI','kicad-cli')
-PCB=ROOT/'640A_PowerAmp.kicad_pcb'
+PCB=PROJECT/'640A_PowerAmp.kicad_pcb'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def run(*args):subprocess.run([CLI,*args],cwd=ROOT,check=True)
+def run(*args):subprocess.run([CLI,*args],cwd=PROJECT,check=True)
 def build():
  version=subprocess.check_output([CLI,'version'],text=True).strip()
  if int(version.split('.')[0])<10:raise SystemExit('KiCad 10 or newer is required')

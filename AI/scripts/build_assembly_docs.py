@@ -26,7 +26,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph,Table,TableStyle
 from reportlab.lib.styles import ParagraphStyle
 from xml.sax.saxutils import escape
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'doc/assembly-notes'
 DATE='16.11.2026'
 for name,file in [('D','DejaVuSans.ttf'),('DB','DejaVuSans-Bold.ttf')]:
@@ -35,19 +35,19 @@ W,H=landscape(A4); M=11*mm
 INK=HexColor('#202c38');ACC=HexColor('#006c9b');FAINT=HexColor('#ccd1d5')
 PS=ParagraphStyle('body',fontName='D',fontSize=9,leading=13,textColor=INK,spaceAfter=7)
 SM=ParagraphStyle('small',parent=PS,fontSize=8,leading=11)
-board=parse(ROOT/'640A_PowerAmp.kicad_pcb')
+board=parse(ROOT/'KiCad Project'/'640A_PowerAmp.kicad_pcb')
 fps={}
 for fp in children(board,'footprint'):
  props={p[1]:p[2] for p in children(fp,'property')}
  ref=props['Reference'];fps[ref]=fp
-rows=list(csv.DictReader((ROOT/'BOM.csv').open(encoding='utf-8-sig'),delimiter=';'))
+rows=list(csv.DictReader((ROOT/'doc/BOM.csv').open(encoding='utf-8-sig'),delimiter=';'))
 bom={}
 for row in rows:
  for ref in row['Обозначения'].split(', '):
   if ref in fps and row['Раздел']!='Ответные части разъёмов':bom[ref]=row
 installed={ref for ref,row in bom.items() if 'DNP' not in row['Примечание'] and row['Подраздел']!='Площадки без деталей'}
 assert len(installed)==274,len(installed)
-PCB_HASH=hashlib.sha256((ROOT/'640A_PowerAmp.kicad_pcb').read_bytes()).hexdigest()
+PCB_HASH=hashlib.sha256((ROOT/'KiCad Project'/'640A_PowerAmp.kicad_pcb').read_bytes()).hexdigest()
 def order(ref):return (re.match('[A-Z]+',ref).group(),int(re.search(r'\d+',ref).group()))
 def at(n):
  a=get(n,'at',['at','0','0']);return float(a[1]),float(a[2]),float(a[3]) if len(a)>3 else 0
@@ -276,7 +276,7 @@ def build():
  'Подробный порядок: doc/assembly-notes/640A_PowerAmp_v2_assembly_instructions.pdf. Перечень деталей: BOM.md / BOM.csv. Первое включение: doc/v2/FIRST_POWER_UP_V2.md.'])
  c.save()
  build_wiring()
- manifest={'date':'2026-11-16','pcb_sha256':PCB_HASH,'bom_sha256':hashlib.sha256((ROOT/'BOM.csv').read_bytes()).hexdigest(),'generator':'scripts/build_assembly_docs.py','geometry':'PCB F.Fab outlines, pad centres, current reference positions; no tracks or zones','steps':{str(k):v for k,v in STEPS.items()},'installed_positions':len(installed),'DNP':['C16','C44'],'pads_without_parts':['J4']+[f'TP{i}' for i in range(1,7)],'position_check':{ref:{'at':list(at(fps[ref])),'pads':PADS[ref]} for ref in sorted(bom,key=order)}}
+ manifest={'date':'2026-11-16','pcb_sha256':PCB_HASH,'bom_sha256':hashlib.sha256((ROOT/'doc/BOM.csv').read_bytes()).hexdigest(),'generator':'AI/scripts/build_assembly_docs.py','geometry':'PCB F.Fab outlines, pad centres, current reference positions; no tracks or zones','steps':{str(k):v for k,v in STEPS.items()},'installed_positions':len(installed),'DNP':['C16','C44'],'pads_without_parts':['J4']+[f'TP{i}' for i in range(1,7)],'position_check':{ref:{'at':list(at(fps[ref])),'pads':PADS[ref]} for ref in sorted(bom,key=order)}}
  (OUT/'source.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 
 WIRE={'CN20': [('1','Жёлтый','Вторичная обмотка'),('2','Красный','Вторичная обмотка'),('3','Оранжевый','Средняя точка, PGND')], 'CN21':[('1','Зелёный','Вспомогательная обмотка'),('2','Фиолетовый','Средняя точка, AUX0V'),('3','Серый','Вспомогательная обмотка')], 'CN23':[('1','Красный','Левый выход, RO'),('2','Чёрный','Возврат АС, PGND')], 'CN24':[('1','Красный','Правый выход, LO'),('2','Чёрный','Возврат АС, PGND')]}

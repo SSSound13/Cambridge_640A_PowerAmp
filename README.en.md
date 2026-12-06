@@ -18,9 +18,11 @@ Current revision for the **Cambridge 640A V1**, based on factory schematic AP127
 
 ## Project files
 
-- [Parts list](BOM.en.md) · [Excel, Russian](BOM.xlsx) · [CSV, Russian](BOM.csv).
-- [KiCad project ZIP](doc/v2/routing-review/Cambridge640A_routing_review.zip) · [KiCad project](640A_PowerAmp.kicad_pro). KiCad 10 or newer is required.
-- [Fabrication ZIP — Gerber and drill files](production/Cambridge_640A_PowerAmp_production.zip) · [Fabrication specifications](production/README.en.md).
+The **KiCad Project** folder contains the board sources, libraries, 3D models and fabrication files. The **doc** folder contains the parts list and assembly guides.
+
+- [Parts list](doc/BOM.en.md) · [Excel, Russian](doc/BOM.xlsx) · [CSV, Russian](doc/BOM.csv).
+- [KiCad project ZIP](KiCad%20Project/archives/routing-review/Cambridge640A_routing_review.zip) · [KiCad project](KiCad%20Project/640A_PowerAmp.kicad_pro). KiCad 10 or newer is required.
+- [Fabrication ZIP — Gerber and drill files](KiCad%20Project/production/Cambridge_640A_PowerAmp_production.zip) · [Fabrication specifications](KiCad%20Project/production/README.en.md).
 - [Four copper layers and routing principles](#all-four-copper-layers) · [Combined PDF](doc/v2/routing-review/routing-review.pdf).
 - [Wiring](doc/v2/WIRING.en.md).
 - [First power-up and bias adjustment](doc/v2/FIRST_POWER_UP_V2.en.md) · [Russian PDF](doc/v2/FIRST_POWER_UP_V2.pdf).
@@ -40,7 +42,7 @@ The assembly maps and instructions below belong to the earlier revision; the cur
 
 ## Component placement
 
-View from the component side, with the SAP15 output modules at the top. Reference designators correspond to the [BOM](BOM.en.md). This earlier-revision drawing shows component outlines and references without tracks or copper zones; use the KiCad project for the current placement.
+View from the component side, with the SAP15 output modules at the top. Reference designators correspond to the [BOM](doc/BOM.en.md). This earlier-revision drawing shows component outlines and references without tracks or copper zones; use the KiCad project for the current placement.
 
 [![Current component placement](doc/v2/layer-plans/components.png)](doc/v2/layer-plans/components.svg)
 
@@ -171,7 +173,7 @@ The next step is to repeat the calculation for the current copper and compare it
 ## Sources and files
 
 - [Factory service manual AP14676/1](doc/Cambridge_Azur_640A_V1_Service_Manual_AP14676-1.pdf): schematic, main-board assembly drawing and BOM; the 19 LK jumpers are listed on printed page 25.
-- [Current PCB](640A_PowerAmp.kicad_pcb), [schematic](640A_PowerAmp.kicad_sch), [BOM](BOM.en.md).
+- [Current PCB](KiCad%20Project/640A_PowerAmp.kicad_pcb), [schematic](KiCad%20Project/640A_PowerAmp.kicad_sch), [BOM](doc/BOM.en.md).
 - [Board geometry and test-point verification](doc/v2/validation/current_board.json).
 - [Layer-export provenance](doc/v2/layer-plans/source.json) and [assembly-map provenance](doc/assembly-notes/source.json).
-- [Fabrication package, specifications and checksums](production/README.en.md).
+- [Fabrication package, specifications and checksums](KiCad%20Project/production/README.en.md).

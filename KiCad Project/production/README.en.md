@@ -29,6 +29,6 @@ Upload the complete ZIP when ordering. Do not mirror copper or drill data. Indiv
 
 Native KiCad 10 checks: 0 active DRC violations, 0 unconnected items, 0 schematic parity issues. Accepted exclusions and project rule settings remain recorded in the report.
 
-From the repository root: `python scripts/build_production.py`. KiCad 10 is required. Set `KICAD_CLI` to override the CLI executable path.
+From the repository root: `python AI/scripts/build_production.py`. KiCad 10 is required. Set `KICAD_CLI` to override the CLI executable path.
 
-[Project overview](../README.en.md) · [BOM](../BOM.en.md) · [Assembly documents](../doc/assembly-notes/README.en.md)
+[Project overview](../../README.en.md) · [BOM](../../doc/BOM.en.md) · [Assembly documents](../../doc/assembly-notes/README.en.md)
