@@ -31,4 +31,4 @@
 
 Команда из корня репозитория: `python AI/scripts/build_production.py`. Требуется установленный KiCad 10; путь к CLI можно задать переменной `KICAD_CLI`.
 
-[Основная страница](../../README.md) · [BOM](../../doc/BOM.md) · [Документы по сборке](../../doc/assembly-notes/README.md)
+[Основная страница](../../README.md) · [BOM](../../doc/BOM.xlsx) · [Документы по сборке](../../doc/Assembly.pdf)

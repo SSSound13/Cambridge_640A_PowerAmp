@@ -31,4 +31,4 @@ Native KiCad 10 checks: 0 active DRC violations, 0 unconnected items, 0 schemati
 
 From the repository root: `python AI/scripts/build_production.py`. KiCad 10 is required. Set `KICAD_CLI` to override the CLI executable path.
 
-[Project overview](../../README.en.md) · [BOM](../../doc/BOM.en.md) · [Assembly documents](../../doc/assembly-notes/README.en.md)
+[Project overview](../../README.en.md) · [BOM](../../doc/BOM.xlsx) · [Assembly documents](../../doc/Assembly.pdf)

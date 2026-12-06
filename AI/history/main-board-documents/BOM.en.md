@@ -1,6 +1,6 @@
 # Bill of materials — current Cambridge 640A revision
 
-[Русский](BOM.md) · [Project overview](../README.en.md) · [Source CSV, Russian](BOM.csv) · [Excel, Russian](BOM.xlsx)
+[Русский](BOM.md) · [Project overview](../../../README.en.md) · [Source CSV, Russian](BOM.csv) · [Excel, Russian](../../../doc/BOM.xlsx)
 
 Generated from the same authoritative BOM.csv. **+ means added relative to the factory board**; replacements and larger footprints are not marked as additions. The PCB has 283 positions: 274 fitted components, 2 DNP positions and 7 pads without purchased parts. NT1–NT3 are board copper. Mating connector parts are counted separately.
 

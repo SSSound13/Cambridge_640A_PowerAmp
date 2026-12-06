@@ -8,6 +8,8 @@ BASE=os.environ.get('PAGES_BASE_PATH','/Cambridge_640A_PowerAmp').rstrip('/')
 REPO='https://github.com/SSSound13/Cambridge_640A_PowerAmp'
 PROJECT='KiCad Project'
 PRODUCTION=PROJECT+'/production'
+FABRICATION_ZIP=PRODUCTION+'/Cambridge_640A_PowerAmp_production.zip'
+DOCUMENTS=['doc/Assembly.pdf','doc/Verification.pdf','doc/BOM.xlsx']
 
 def destination(path):
  if path=='README.md':return 'index.html'
@@ -53,17 +55,21 @@ def build():
    return attr+'="'+html.escape(url,quote=True)+'"'
   rendered=re.sub(r'(href|src)="([^"]+)"',rewrite,rendered)
   rendered=re.sub(r'<table>(.*?)</table>',r'<div class="table-wrap" tabindex="0"><table>\1</table></div>',rendered,flags=re.S)
-  labels=['Fabrication','Parts list','Assembly','Wiring','First power-up'] if en else ['Производство','Перечень деталей','Сборка платы','Подключение','Первое включение']
-  routes=[PRODUCTION+'/README','doc/BOM','doc/assembly-notes/README','doc/v2/WIRING','doc/v2/FIRST_POWER_UP_V2']
-  nav=''.join(f'<a href="{link(p+(".en" if en else "")+".md")}"'+(' aria-current="page"' if rel==p+('.en' if en else '')+'.md' else '')+f'>{label}</a>' for p,label in zip(routes,labels))
+  labels=['Assembly','Verification','Parts list (Excel)'] if en else ['Сборка','Проверка','Перечень деталей (Excel)']
+  nav=''.join(f'<a href="{link(path)}">{label}</a>' for path,label in zip(DOCUMENTS,labels))
   headings=re.findall(r'<h2 id="([^"]+)">(.*?)</h2>',rendered,re.S)
   toc='<details class="toc"><summary>'+('On this page' if en else 'На этой странице')+'</summary><ul>'+''.join('<li><a href="#'+i+'">'+t+'</a></li>' for i,t in headings)+'</ul></details>' if headings else ''
   home=rel in ['README.md','README.en.md']
+  at=rendered.find('</h1>')+5
   if home:
-   downloads='<div class="download-strip"><a href="'+link(PRODUCTION+'/Cambridge_640A_PowerAmp_production.zip')+'">'+('Download Gerber + drill ZIP' if en else 'Скачать Gerber + сверловку')+'</a><a href="'+link('doc/assembly-notes/README'+('.en' if en else '')+'.md')+'">'+('Assembly documents' if en else 'Документы по сборке')+'</a><a href="'+REPO+'">GitHub ↗</a></div>'
-   at=rendered.find('</h1>')+5;rendered=rendered[:at]+downloads+toc+rendered[at:]
-  else:
-   at=rendered.find('</h1>')+5;rendered=rendered[:at]+toc+rendered[at:]
+   filename=PurePosixPath(FABRICATION_ZIP).name
+   download_block=r'<p><strong><a href="[^"]*/'+re.escape(filename)+r'">([^<]+)</a></strong></p>'
+   rendered,count=re.subn(download_block,
+       lambda m:f'<div class="download-strip"><a href="{link(FABRICATION_ZIP)}" download="{filename}">{m.group(1)}</a></div>',
+       rendered,count=1)
+   if count!=1:
+    raise ValueError(f'Missing fabrication download link in {rel}')
+  else:rendered=rendered[:at]+toc+rendered[at:]
   language=f'<div class="languages"><a href="{rus}" lang="ru" hreflang="ru"'+(' aria-current="page"' if not en else '')+'>RU</a><a href="'+eng+'" lang="en" hreflang="en"'+(' aria-current="page"' if en else '')+'>EN</a></div>'
   output=f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(re.sub('<[^>]+>','',title))} · Cambridge 640A</title><meta name="description" content="{'Four-layer replacement main board for Cambridge Audio Azur 640A V1. PCB, BOM, assembly and fabrication files.' if en else 'Четырёхслойная основная плата Cambridge Audio Azur 640A V1. Исходники, BOM, сборка и производственные файлы.'}"><link rel="stylesheet" href="{BASE}/assets/style.css"><link rel="alternate" hreflang="ru" href="{rus}"><link rel="alternate" hreflang="en" href="{eng}"></head><body>

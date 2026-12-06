@@ -1,6 +1,6 @@
 # First power-up and bias adjustment — Cambridge 640A, current revision
 
-[Русский](FIRST_POWER_UP_V2.md) · [Project overview](../../README.en.md)
+[Русский](FIRST_POWER_UP_V2.md) · [Project overview](../../../../README.en.md)
 
 **Disconnect speakers and input signal. Set volume to minimum. Fit the heatsinks.**
 

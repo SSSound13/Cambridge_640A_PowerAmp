@@ -1,6 +1,6 @@
 # GitHub Pages / Сайт проекта
 
-Сайт собирается из README, BOM и руководств в `doc/` и `KiCad Project/production/`. Для русского и английского языков используются отдельные страницы с переключателем RU / EN. Генератор сохраняет ссылки на файлы проекта и производственный ZIP.
+Сайт показывает русскую и английскую версии README, два PDF-руководства и BOM в Excel из `doc`. Кнопка на главной скачивает ZIP из `KiCad Project/production` по прежнему адресу. Исходные материалы руководств находятся в `AI/history/main-board-documents`.
 
 Локальная сборка: установить `markdown2`, выполнить `python AI/scripts/build_site.py`. Результат — `_site/`. В GitHub Actions эта команда выполняется автоматически после изменений в main; готовый каталог публикуется через Pages artifact.
 
@@ -8,7 +8,7 @@
 
 ## English
 
-The site is built from the repository README, BOM and guides under `doc/` and `KiCad Project/production/`. Russian and English pages have a RU / EN switch. Document links and fabrication ZIP downloads are preserved.
+The site publishes both README versions, the two PDF guides and the Excel BOM from `doc`. The home page button downloads the ZIP from `KiCad Project/production` at its existing URL. Guide sources are in `AI/history/main-board-documents`.
 
 Install `markdown2` and run `python AI/scripts/build_site.py` to build `_site/`. The GitHub Actions workflow runs the same command on changes to main, uploads a Pages artifact and deploys it.
 

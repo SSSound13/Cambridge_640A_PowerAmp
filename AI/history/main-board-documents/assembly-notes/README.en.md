@@ -1,6 +1,6 @@
 # Board assembly — current revision
 
-[Русский](README.md) · [Project overview](../../README.en.md) · [BOM](../BOM.en.md)
+[Русский](README.md) · [Project overview](../../../../README.en.md) · [BOM](../BOM.en.md)
 
 All placement maps and wiring documents have been rebuilt from the current PCB and BOM. Maps use the actual footprint coordinates, rotations, F.Fab outlines and pad numbers in `640A_PowerAmp.kicad_pcb`, without copper tracks or zones. The old maps dated 5 November 2026 have been removed.
 

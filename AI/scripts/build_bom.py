@@ -5,12 +5,12 @@ from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment,Border,Side
 from openpyxl.worksheet.table import Table,TableStyleInfo
 ROOT=Path(__file__).resolve().parents[2]
-rows=list(csv.DictReader((ROOT/'doc/BOM.csv').open(encoding='utf-8-sig'),delimiter=';'));fields=list(rows[0])
+rows=list(csv.DictReader((ROOT/'AI/history/main-board-documents/BOM.csv').open(encoding='utf-8-sig'),delimiter=';'));fields=list(rows[0])
 intro='''# BOM — Cambridge 640A, последняя ревизия
 
 [English](BOM.en.md)
 
-[**Скачать Excel (.xlsx)**](BOM.xlsx) · [Скачать CSV](BOM.csv)
+[**Скачать Excel (.xlsx)**](../../../doc/BOM.xlsx) · [Скачать CSV](BOM.csv)
 
 Одна таблица для всей платы и ответных частей разъёмов. Резисторы сгруппированы по мощности; внутри каждой группы номиналы идут по возрастанию. Одинаковые детали с разными посадками или статусом добавления показаны отдельными строками.
 
@@ -18,7 +18,7 @@ intro='''# BOM — Cambridge 640A, последняя ревизия
 
 Всего на плате **283 позиции**: 274 устанавливаемые детали, 2 DNP (C16/C44), 7 площадок без покупных деталей (TP1–TP6 и J4). NT1–NT3 — медь платы, не покупные детали. Ещё 14 единиц ответных частей разъёмов перечислены отдельно в конце той же таблицы.
 
-Параметры посадок соответствуют [текущей PCB](../KiCad%20Project/640A_PowerAmp.kicad_pcb). Мощности штатных резисторов сверены с [заводским BOM, стр. 23](Cambridge_Azur_640A_V1_Service_Manual_AP14676-1.pdf): в частности, **R88 — 1/4 Вт**, R53/R64/R67/R103 — **1/8 Вт**. У R68/R116 мощность 0,5 Вт, отдельная подгруппа «Подстроечные».
+Параметры посадок соответствуют [текущей PCB](../../../KiCad%20Project/640A_PowerAmp.kicad_pcb). Мощности штатных резисторов сверены с [заводским BOM, стр. 23](Cambridge_Azur_640A_V1_Service_Manual_AP14676-1.pdf): в частности, **R88 — 1/4 Вт**, R53/R64/R67/R103 — **1/8 Вт**. У R68/R116 мощность 0,5 Вт, отдельная подгруппа «Подстроечные».
 
 '''
 footer='''## Монтаж
@@ -32,7 +32,7 @@ footer='''## Монтаж
 def esc(s):return str(s).replace('|','\\|').replace('\n',' ')
 md=intro+'| '+' | '.join(fields)+' |\n| '+' | '.join('---:' if f=='Кол-во' else ':---:' if f=='+' else '---' for f in fields)+' |\n'
 md+='\n'.join('| '+' | '.join(esc(r[f]) for f in fields)+' |' for r in rows)+'\n\n'+footer
-(ROOT/'doc/BOM.md').write_text(md)
+(ROOT/'AI/history/main-board-documents/BOM.md').write_text(md)
 wb=Workbook();ws=wb.active;ws.title='BOM'
 ws['A1']='Cambridge 640A — единый BOM';ws['A1'].font=Font(size=18,bold=True,color='17365D')
 ws['A2']='+ = только добавленные относительно заводской платы элементы; замены штатных без плюса.'

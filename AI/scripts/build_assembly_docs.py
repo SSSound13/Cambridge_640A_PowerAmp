@@ -27,7 +27,7 @@ from reportlab.platypus import Paragraph,Table,TableStyle
 from reportlab.lib.styles import ParagraphStyle
 from xml.sax.saxutils import escape
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'doc/assembly-notes'
+OUT=ROOT/'AI/history/main-board-documents/assembly-notes'
 DATE='16.11.2026'
 for name,file in [('D','DejaVuSans.ttf'),('DB','DejaVuSans-Bold.ttf')]:
  pdfmetrics.registerFont(TTFont(name,'/usr/share/fonts/truetype/dejavu/'+file))
@@ -40,7 +40,7 @@ fps={}
 for fp in children(board,'footprint'):
  props={p[1]:p[2] for p in children(fp,'property')}
  ref=props['Reference'];fps[ref]=fp
-rows=list(csv.DictReader((ROOT/'doc/BOM.csv').open(encoding='utf-8-sig'),delimiter=';'))
+rows=list(csv.DictReader((ROOT/'AI/history/main-board-documents/BOM.csv').open(encoding='utf-8-sig'),delimiter=';'))
 bom={}
 for row in rows:
  for ref in row['Обозначения'].split(', '):
@@ -244,11 +244,11 @@ def build():
  '□ Проверить полярности, ориентацию микросхем и транзисторов, пайку и отсутствие перемычек припоя.',
  '□ Проверить изоляцию силовых элементов и стабилизаторов от радиаторов. Проверить настройку подстроечников на минимальный ток покоя по инструкции запуска.',
  '□ Сверить кабели и нумерацию: CN23 — левый канал (RO), CN24 — правый (LO). Проверить связь корпуса через J4 и R97/C31.',
- 'Первое включение и настройка выполняются по doc/v2/FIRST_POWER_UP_V2.md (также PDF). Эта инструкция содержит порядок монтажа; она не заменяет процедуру запуска.'])
+ 'Первое включение и настройка выполняются по doc/Verification.pdf (также PDF). Эта инструкция содержит порядок монтажа; она не заменяет процедуру запуска.'])
  c.save()
- c=new_pdf(ROOT/'doc/640A_PowerAmp_v2_assembly_order.pdf')
+ c=new_pdf(ROOT/'AI/history/main-board-documents/640A_PowerAmp_v2_assembly_order.pdf')
  text_page(c,'Порядок сборки — 13 этапов',[
- 'Краткие карты очередности монтажа для текущего размещения. Подробные указания, номиналы и чек-листы — в doc/assembly-notes/640A_PowerAmp_v2_assembly_instructions.pdf.'],[['Этап','Группа']]+[[str(i),NAMES[i-1]] for i in STEPS])
+ 'Краткие карты очередности монтажа для текущего размещения. Подробные указания, номиналы и чек-листы — в doc/Assembly.pdf.'],[['Этап','Группа']]+[[str(i),NAMES[i-1]] for i in STEPS])
  for step,refs in STEPS.items():map_page(c,f'{step:02d}. {NAMES[step-1]}',refs)
  c.save()
  c=new_pdf(OUT/'640A_PowerAmp_v2_resistors_by_value.pdf')
@@ -263,7 +263,7 @@ def build():
  for (val,power,sub),refs in resistors.items():
   map_page(c,f'{val} / {power} Вт — '+('подстроечники' if sub=='Подстроечные' else f'{len(refs)} шт.'),refs,', '.join(refs)+' | Синим — только эта группа. Отметить после проверки монтажа.')
  c.save()
- c=new_pdf(ROOT/'doc/640A_PowerAmp_v2_assembly.pdf')
+ c=new_pdf(ROOT/'AI/history/main-board-documents/640A_PowerAmp_v2_assembly.pdf')
  map_page(c,'Монтажный план — текущая PCB',None,'Полные контуры F.Fab, площадки и обозначения текущей PCB. Медная разводка не показана.')
  map_page(c,'Монтажный план — левый канал',None,'Вид сверху; увеличенный фрагмент текущей PCB.',region=(48,26,148,180))
  map_page(c,'Монтажный план — правый канал',None,'Вид сверху; увеличенный фрагмент текущей PCB.',region=(148,26,251,180))
@@ -273,17 +273,17 @@ def build():
  'U8=7805, U9=7815, U10=7915: изоляционные комплекты по BOM. C81 отсутствует. C16/C44 — DNP.',
  'R88: 11 кОм / 0,25 Вт. R120/R121: вертикально, 100 Ом / 0,25 Вт. R122/R123: лёжа, 47 Ом / 0,5 Вт. R44/R50: 4,7 Ом / 3 Вт, зазор около 3 мм.',
  'TP1–TP6 — площадки без покупных деталей. J4 — провод к корпусу через предусмотренную цепь R97/C31. NT1–NT3 — медь платы.',
- 'Подробный порядок: doc/assembly-notes/640A_PowerAmp_v2_assembly_instructions.pdf. Перечень деталей: BOM.md / BOM.csv. Первое включение: doc/v2/FIRST_POWER_UP_V2.md.'])
+ 'Подробный порядок: doc/Assembly.pdf. Перечень деталей: BOM.md / BOM.csv. Первое включение: doc/Verification.pdf.'])
  c.save()
  build_wiring()
- manifest={'date':'2026-11-16','pcb_sha256':PCB_HASH,'bom_sha256':hashlib.sha256((ROOT/'doc/BOM.csv').read_bytes()).hexdigest(),'generator':'AI/scripts/build_assembly_docs.py','geometry':'PCB F.Fab outlines, pad centres, current reference positions; no tracks or zones','steps':{str(k):v for k,v in STEPS.items()},'installed_positions':len(installed),'DNP':['C16','C44'],'pads_without_parts':['J4']+[f'TP{i}' for i in range(1,7)],'position_check':{ref:{'at':list(at(fps[ref])),'pads':PADS[ref]} for ref in sorted(bom,key=order)}}
+ manifest={'date':'2026-11-16','pcb_sha256':PCB_HASH,'bom_sha256':hashlib.sha256((ROOT/'AI/history/main-board-documents/BOM.csv').read_bytes()).hexdigest(),'generator':'AI/scripts/build_assembly_docs.py','geometry':'PCB F.Fab outlines, pad centres, current reference positions; no tracks or zones','steps':{str(k):v for k,v in STEPS.items()},'installed_positions':len(installed),'DNP':['C16','C44'],'pads_without_parts':['J4']+[f'TP{i}' for i in range(1,7)],'position_check':{ref:{'at':list(at(fps[ref])),'pads':PADS[ref]} for ref in sorted(bom,key=order)}}
  (OUT/'source.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 
 WIRE={'CN20': [('1','Жёлтый','Вторичная обмотка'),('2','Красный','Вторичная обмотка'),('3','Оранжевый','Средняя точка, PGND')], 'CN21':[('1','Зелёный','Вспомогательная обмотка'),('2','Фиолетовый','Средняя точка, AUX0V'),('3','Серый','Вспомогательная обмотка')], 'CN23':[('1','Красный','Левый выход, RO'),('2','Чёрный','Возврат АС, PGND')], 'CN24':[('1','Красный','Правый выход, LO'),('2','Чёрный','Возврат АС, PGND')]}
 
 def build_wiring():
  refs=list(WIRE)+['J4']
- for path,compact in [(ROOT/'doc/640A_PowerAmp_v2_wiring.pdf',False),(OUT/'640A_power_connector_wire_colors.pdf',True)]:
+ for path,compact in [(ROOT/'AI/history/main-board-documents/640A_PowerAmp_v2_wiring.pdf',False),(OUT/'640A_power_connector_wire_colors.pdf',True)]:
   c=new_pdf(path);map_page(c,'Подключение платы — текущая ревизия',refs,'Вид сверху. Положения и номера площадок взяты из PCB. Все четыре выделенных разъёма — JST VH.',pins=True)
   text_page(c,'Контакты и цвета проводов',[
    'Номера на карте показывают контакт на плате, вид со стороны деталей. Вид в ответную колодку зеркален. Ориентироваться по номеру контакта и ключу; не по порядку цветов слева направо на старом рисунке.',
@@ -294,7 +294,7 @@ def build_wiring():
    '2. CN20/CN21: корпуса VHR-3N. CN23/CN24: VHR-2N. Контакты SVH-21T-P1.1 по BOM; провод и обжим выбирать в пределах спецификации контакта. XH и VH не взаимозаменяемы.',
    '3. Обжать контакты подходящим инструментом, проверить удержание провода и фиксацию контактов в корпусе. Сверить номер каждого гнезда с ключом ответной колодки и площадкой 1 на плате.',
    '4. Прозвонить каждую жилу от корпуса разъёма до точки назначения. CN23 — левый выход, CN24 — правый; оба возврата — PGND. Проверить отсутствие непредусмотренных соединений с корпусом.',
-   '5. Перед подачей питания проверить средние точки CN20.3 и CN21.2, полярности, пайку и изоляцию радиаторов. Далее следовать doc/v2/FIRST_POWER_UP_V2.md / .pdf. Не включать плату только по этому документу проводки.'])
+   '5. Перед подачей питания проверить средние точки CN20.3 и CN21.2, полярности, пайку и изоляцию радиаторов. Далее следовать doc/Verification.pdf / .pdf. Не включать плату только по этому документу проводки.'])
   c.save()
  import fitz
  pdf=fitz.open(OUT/'640A_power_connector_wire_colors.pdf')

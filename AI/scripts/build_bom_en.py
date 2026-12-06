@@ -36,11 +36,11 @@ def translate(s):
  s=re.sub(r'(?<=\d),(?=\d)', '.',s)
  assert not re.search('[А-Яа-яЁё]',s),s
  return s
-rows=list(csv.DictReader((ROOT/'doc/BOM.csv').open(encoding='utf-8-sig'),delimiter=';'))
+rows=list(csv.DictReader((ROOT/'AI/history/main-board-documents/BOM.csv').open(encoding='utf-8-sig'),delimiter=';'))
 fields=list(rows[0]);heads=['Category','Group','Qty','References','Value','Power, W','Package / footprint','Manufacturer and part number','+','Notes']
 intro='''# Bill of materials — current Cambridge 640A revision
 
-[Русский](BOM.md) · [Project overview](../README.en.md) · [Source CSV, Russian](BOM.csv) · [Excel, Russian](BOM.xlsx)
+[Русский](BOM.md) · [Project overview](../../../README.en.md) · [Source CSV, Russian](BOM.csv) · [Excel, Russian](../../../doc/BOM.xlsx)
 
 Generated from the same authoritative BOM.csv. **+ means added relative to the factory board**; replacements and larger footprints are not marked as additions. The PCB has 283 positions: 274 fitted components, 2 DNP positions and 7 pads without purchased parts. NT1–NT3 are board copper. Mating connector parts are counted separately.
 
@@ -59,5 +59,5 @@ text+='''
 - J4 reaches PGND through R97 47 ohm in parallel with C31 100 nF; do not bypass this network.
 - [Assembly sequence](assembly-notes/README.en.md) · [First power-up](v2/FIRST_POWER_UP_V2.en.md).
 '''
-(ROOT/'doc/BOM.en.md').write_text(text)
+(ROOT/'AI/history/main-board-documents/BOM.en.md').write_text(text)
 print('Generated English BOM:',len(rows),'rows')

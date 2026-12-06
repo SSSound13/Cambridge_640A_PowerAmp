@@ -10,7 +10,7 @@ from shapely.ops import unary_union
 from shapely import make_valid
 R=Path(__file__).resolve().parent;ROOT=R.parents[1]
 OUT=R/'reference';OUT.mkdir(exist_ok=True)
-PDF=ROOT/'doc/Cambridge_Azur_640A_V1_Service_Manual_AP14676-1.pdf'
+PDF=ROOT/'AI/history/main-board-documents/Cambridge_Azur_640A_V1_Service_Manual_AP14676-1.pdf'
 page=pdfplumber.open(PDF).pages[10]
 GRAY=(.74902,.76471,.79216);MAGENTA=(.77647,.16078,.56471);WHITE=(1.,1.,1.);YELLOW=(.99216,.91373,.16862)
 def color(v): return tuple(v) if isinstance(v,(list,tuple)) else v

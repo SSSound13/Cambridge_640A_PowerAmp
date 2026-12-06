@@ -1,6 +1,6 @@
 # Board wiring — current revision
 
-[Русский](WIRING.md) · [Project overview](../../README.en.md)
+[Русский](WIRING.md) · [Project overview](../../../../README.en.md)
 
 Identify contacts by the numbers on the PCB. The wire-entry view and the mating-face view of a connector are mirrored.
 

@@ -52,9 +52,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid #d8934a;outline-offset:4
 .metric{background:#f1f2ed;padding:16px}
 .metric strong{display:block;font:24px/1.3 ui-monospace,monospace;letter-spacing:-.05em}
 .metric span{font-size:11px;line-height:1.3;color:var(--muted)}
-.download-strip{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 32px}
-.download-strip a{font-size:13px;font-weight:600;border:1px solid #bfcfce;border-radius:4px;text-decoration:none;padding:10px 15px;background:white}
-.download-strip a:first-child{background:var(--accent);border-color:var(--accent);color:white}
+.download-strip{margin:22px 0 10px}
+.download-strip a{display:inline-flex;font-size:15px;font-weight:650;border-radius:4px;text-decoration:none;padding:12px 19px;background:var(--accent);color:white}
+.download-strip a:hover{background:#803a22}
 .footer{max-width:var(--width);margin:auto;border-top:1px solid var(--line);padding:25px 52px 40px;color:var(--muted);font-size:12px}
 .mobile-nav{display:none}
 footer a{color:inherit}
@@ -88,7 +88,7 @@ figure{margin:20px 0}
 .main-nav a{padding:8px}
 .toc ul{columns:1}
 .footer{padding:24px 20px}
-.download-strip{display:grid;grid-template-columns:1fr}
+.download-strip a{justify-content:center;width:100%}
 .metricbar{margin:25px 0}
 .table-wrap td,.table-wrap th{padding:10px;min-width:115px}
 .topline>span{max-width:70%}
