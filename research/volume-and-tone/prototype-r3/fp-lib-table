@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "BoardControl") (type "KiCad") (uri "${KIPRJMOD}/BoardControl.pretty") (options "") (descr "Nano footprint and XY reference"))
+)
