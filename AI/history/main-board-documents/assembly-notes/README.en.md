@@ -1,8 +1,8 @@
-# Board assembly — current revision
+# Board assembly — PCB 51df3189
 
 [Русский](README.md) · [Project overview](../../../../README.en.md) · [BOM](../BOM.en.md)
 
-All placement maps and wiring documents have been rebuilt from the current PCB and BOM. Maps use the actual footprint coordinates, rotations, F.Fab outlines and pad numbers in `640A_PowerAmp.kicad_pcb`, without copper tracks or zones. The old maps dated 5 November 2026 have been removed.
+All placement maps and wiring documents have been rebuilt from PCB 51df3189 and the published parts list. Maps use the actual footprint coordinates, rotations, F.Fab outlines and pad numbers in `640A_PowerAmp.kicad_pcb`, without copper tracks or zones. The old maps dated 5 November 2026 have been removed.
 
 - [Detailed instructions, 13 stages, maps and checklists — Russian PDF](640A_PowerAmp_v2_assembly_instructions.pdf).
 - [Compact sequence, 13 stages — Russian PDF](../640A_PowerAmp_v2_assembly_order.pdf).

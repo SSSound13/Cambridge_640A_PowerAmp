@@ -1,7 +1,7 @@
 {
   "date": "2026-11-16",
   "pcb_sha256": "51df31890b00e22fb43f9d16581166f363889a45a50af2e36c3e6d4545bbe497",
-  "bom_sha256": "ad8f862a3d514494d2275c515fa9c46c55c9033bb0a2da62386f4450a0bec29a",
+  "bom_sha256": "608eff7885b6e35e1766282b77a6a8b9799f0f728a5126f7147f94d0663d3caf",
   "generator": "AI/scripts/build_assembly_docs.py",
   "geometry": "PCB F.Fab outlines, pad centres, current reference positions; no tracks or zones",
   "steps": {
@@ -184,17 +184,7 @@
       "C77",
       "C78",
       "C79",
-      "C80",
-      "CN2",
-      "CN5",
-      "CN6",
-      "CN7",
-      "CN8",
-      "CN11",
-      "CN20",
-      "CN21",
-      "CN23",
-      "CN24"
+      "C80"
     ],
     "5": [
       "R120",
@@ -262,7 +252,18 @@
       "C60",
       "C61"
     ],
-    "10": [],
+    "10": [
+      "CN2",
+      "CN5",
+      "CN6",
+      "CN7",
+      "CN8",
+      "CN11",
+      "CN20",
+      "CN21",
+      "CN23",
+      "CN24"
+    ],
     "11": [
       "Q11",
       "Q12",

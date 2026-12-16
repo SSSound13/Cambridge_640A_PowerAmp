@@ -1,27 +1,64 @@
-# Cambridge Audio Azur 640A — replacement main board
+# Cambridge Audio Azur 640A V1 — replacement power amplifier board
 
-**[Download fabrication files (ZIP)](https://sssound13.github.io/Cambridge_640A_PowerAmp/production/Cambridge_640A_PowerAmp_production.zip)**
+<!-- github -->
+[Русский](README.md) · **English** · [Project website](https://sssound13.github.io/Cambridge_640A_PowerAmp/en/) · [Documentation](#documentation)
+<!-- /github -->
 
-Gerber X2 and Excellon drill files for the previous board revision.
+<!-- intro -->
+**The board is built and has passed testing.**
 
-[Русский](README.md) · **English** · [Project website](https://SSSound13.github.io/Cambridge_640A_PowerAmp/en/)
+When the capacitors in my Azur 640A leaked, I decided to build a replacement power amplifier board. I kept the original output stage circuit, the Sanken SAP15 modules and the chassis.
 
-## Why I made a new board
+[Interactive assembly map](https://sssound13.github.io/Cambridge_640A_PowerAmp/doc/ibom.html) · [Fabrication package](https://github.com/SSSound13/Cambridge_640A_PowerAmp/releases/tag/pcb-51df3189)
 
-The electrolytic capacitors in my Cambridge Azur 640A leaked. The electrolyte got onto the main board and caused leakage currents. I could replace the capacitors and clean the board, but even if the amplifier worked again, I would still be wondering where else the electrolyte had reached and what might fail later. That was why I decided to make a replacement board.
+<!-- cover -->
+![Replacement power amplifier board with eight filter capacitors in the centre](doc/images/board.jpg)
 
-I used the factory schematic as a starting point, drew the circuit in KiCad, routed the four layers and prepared the fabrication files. I also put together placement drawings and wiring guides for assembly. They are collected below with the board files.
+*These illustrations are based on photographs and were edited with AI. Use the assembly map to check markings and component locations.*
 
-Current revision for the **Cambridge 640A V1**, based on factory schematic AP12707/6 and PCB AP12708/6a. The amplifier topology and Sanken SAP15 output modules are retained.
+<!-- story -->
+## Why I replaced the board
 
-## Status
+Electrolyte had spread across the board and caused leakage currents. I could have replaced the capacitors and cleaned the board. But even if the amplifier worked again, how could I be sure there was no electrolyte left under the components? I didn't want to take it apart again for the same fault.
 
-**6 December 2026.** I have assembled the board and it has passed its first tests. I plan to test the amplifier with loudspeakers within the next two weeks.
+I recreated the factory schematic **AP12707/6** in KiCad. The original PCB **AP12708/6a** gave me the outline, mounting holes and output module positions. There was little room for manoeuvre. The transistors had to line up with the heatsink and the original wiring had to reach the connectors.
 
+<!-- design -->
+## What changed and why
+
+**Four layers replace the wire links.** Some connections on the back of the factory board used jumper wires. I moved them into the copper and used the inner layers for power rails and return paths. Plated component holes carry connections between layers.
+
+**Plugs for the power wiring.** I used JST VH connectors for the transformer and speaker output harnesses so I can unplug them the next time I need to remove the board. A separate drawing shows pin numbers and wire colours.
+
+**Six test points.** Three probe pads on each half of the board make it easier to check both halves of each output stage and compare the channels after warm-up.
+
+<!-- build -->
+## From the first components to testing
+
+<img src="doc/images/assembly.jpg" width="300" alt="The replacement board partway through assembly, before fitting the large capacitors">
+
+At this stage you can see how much space the eight filter capacitors take up in the centre. Fit them too early and the smaller parts around them are hard to reach. I split the build into 13 steps, starting with low-profile resistors and diodes and finishing with the output modules on the heatsink.
+
+Each step has its own drawing. Only the parts needed at that stage are highlighted, so it's easier to spot a missing resistor while there's still room to solder it in.
+
+I installed the completed board in the amplifier. **It passed testing.** The power-up guide below lists the reference values for initial checks and bias adjustment.
+
+<!-- docs -->
 ## Documentation
 
-- [Assembly (PDF, Russian)](doc/Assembly.pdf) — assembly sequence, component maps, connectors and wiring.
-- [Verification (PDF, Russian)](doc/Verification.pdf) — checks before powering up, measurements and bias adjustment.
-- [BOM (Excel, Russian)](doc/BOM.xlsx) — component list.
+**PCB 51df3189.** The fabrication ZIP, parts list and assembly maps belong to this revision. The current KiCad project has a different layout. The PDF guides and spreadsheet are in Russian.
 
-[Open the main KiCad project](KiCad%20Project/640A_PowerAmp.kicad_pro) · [Fabrication specifications](KiCad%20Project/production/README.en.md).
+1. **Fabrication** — [order specifications](KiCad%20Project/production/README.en.md) · [Gerbers and drill files, ZIP](https://sssound13.github.io/Cambridge_640A_PowerAmp/production/Cambridge_640A_PowerAmp_production.zip)
+2. **Parts list** — [values, packages and part numbers, Excel](doc/BOM.xlsx)
+3. **Assembly** — [13 steps, PDF](doc/Assembly.pdf) · [interactive map](https://sssound13.github.io/Cambridge_640A_PowerAmp/doc/ibom.html)
+4. **Wiring** — [connectors and wire colours, pp. 36–39](https://sssound13.github.io/Cambridge_640A_PowerAmp/doc/Assembly.pdf#page=36)
+5. **First power-up** — [checks and bias adjustment, PDF](doc/Verification.pdf)
+
+Try entering **C47** in *Ref lookup* on the interactive map. It highlights the capacitor on the board. Tick *Placed* to keep track of fitted parts. Your progress is saved in this browser.
+
+<!-- sources -->
+## KiCad sources
+
+[Release 51df3189](https://github.com/SSSound13/Cambridge_640A_PowerAmp/releases/tag/pcb-51df3189) · [Current project on GitHub](https://github.com/SSSound13/Cambridge_640A_PowerAmp/tree/main/KiCad%20Project) · [Download current project with libraries](https://sssound13.github.io/Cambridge_640A_PowerAmp/KiCad-main.zip)
+
+Open `640A_PowerAmp.kicad_pro` in KiCad 10. Choose the sources from release 51df3189 to match the published assembly maps.

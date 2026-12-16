@@ -1,8 +1,10 @@
 # Fabrication package — Cambridge 640A V1
 
-[Русский](README.md) · [Download fabrication ZIP](Cambridge_640A_PowerAmp_production.zip) · [Checksums](SHA256SUMS.txt)
+**PCB 51df3189** · This package matches the assembly maps. The current KiCad layout in main is different.
 
-This Gerber X2 and Excellon archive belongs to an earlier board revision. Its source PCB was exported using KiCad 10. Export does not modify the source board. Its SHA-256 is recorded in the [manifest](manifest.json).
+[Русский](README.md) · [Download Gerbers and drill files](Cambridge_640A_PowerAmp_production.zip) · [Checksums](SHA256SUMS.txt)
+
+[Release and KiCad sources](https://github.com/SSSound13/Cambridge_640A_PowerAmp/releases/tag/pcb-51df3189). The [manifest](manifest.json) records the source PCB hash and the contents of the original ZIP.
 
 | Order parameter | Value |
 |---|---|
@@ -29,6 +31,6 @@ Upload the complete ZIP when ordering. Do not mirror copper or drill data. Indiv
 
 Native KiCad 10 checks: 0 active DRC violations, 0 unconnected items, 0 schematic parity issues. Accepted exclusions and project rule settings remain recorded in the report.
 
-From the repository root: `python AI/scripts/build_production.py`. KiCad 10 is required. Set `KICAD_CLI` to override the CLI executable path.
+Use the release files to reproduce this revision. Running `AI/scripts/build_production.py` in main would export a different board.
 
 [Project overview](../../README.en.md) · [BOM](../../doc/BOM.xlsx) · [Assembly documents](../../doc/Assembly.pdf)

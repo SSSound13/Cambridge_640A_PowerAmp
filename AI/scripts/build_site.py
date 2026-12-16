@@ -1,82 +1,166 @@
-"""Build a bilingual GitHub Pages site from the repository Markdown. Requires markdown2."""
-from pathlib import Path,PurePosixPath
-import re,shutil,html,os,posixpath
-from urllib.parse import urlsplit,unquote
+"""Publish the bilingual README, fabrication notes and matching project downloads."""
+from html import escape, unescape
+import os
+from pathlib import Path, PurePosixPath
+import posixpath
+import re
+import shutil
+from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile, ZIP_DEFLATED
+
 import markdown2
-ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'_site'
-BASE=os.environ.get('PAGES_BASE_PATH','/Cambridge_640A_PowerAmp').rstrip('/')
-REPO='https://github.com/SSSound13/Cambridge_640A_PowerAmp'
-PROJECT='KiCad Project'
-PRODUCTION=PROJECT+'/production'
-FABRICATION_ZIP=PRODUCTION+'/Cambridge_640A_PowerAmp_production.zip'
-DOCUMENTS=['doc/Assembly.pdf','doc/Verification.pdf','doc/BOM.xlsx']
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / '_site'
+BASE = os.environ.get('PAGES_BASE_PATH', '/Cambridge_640A_PowerAmp').rstrip('/')
+SITE = 'https://sssound13.github.io/Cambridge_640A_PowerAmp'
+REPO = 'https://github.com/SSSound13/Cambridge_640A_PowerAmp'
+PROJECT = 'KiCad Project'
+PRODUCTION = PROJECT + '/production'
+
 
 def destination(path):
- if path=='README.md':return 'index.html'
- if path=='README.en.md':return 'en/index.html'
- # Keep existing public download and documentation URLs after moving the source files.
- if path.startswith(PROJECT+'/archives/'):
-  path='doc/v2/'+path.removeprefix(PROJECT+'/archives/')
- elif path.startswith(PROJECT+'/'):
-  path=path.removeprefix(PROJECT+'/')
- elif path.startswith('doc/BOM.'):
-  path=path.removeprefix('doc/')
- if not path.endswith('.md'):return path
- return str(PurePosixPath(path).with_suffix('.html'))
+    if path == 'README.md':
+        return 'index.html'
+    if path == 'README.en.md':
+        return 'en/index.html'
+    # Keep existing public file URLs after moving the source files.
+    if path.startswith(PROJECT + '/archives/'):
+        path = 'doc/v2/' + path.removeprefix(PROJECT + '/archives/')
+    elif path.startswith(PROJECT + '/'):
+        path = path.removeprefix(PROJECT + '/')
+    elif path.startswith('doc/BOM.'):
+        path = path.removeprefix('doc/')
+    return str(PurePosixPath(path).with_suffix('.html')) if path.endswith('.md') else path
 
-def link(path):return BASE+'/'+destination(path)
+
+def link(path):
+    return BASE + '/' + destination(path)
+
+
+def render(markdown, rel):
+    def rewrite(match):
+        attr, href = match[1], unescape(match[2])
+        if href.startswith(SITE + '/'):
+            target = BASE + href[len(SITE):]
+        else:
+            parts = urlsplit(href)
+            if parts.scheme or parts.netloc or not parts.path:
+                return match[0]
+            target = link(posixpath.normpath(posixpath.join(posixpath.dirname(rel), unquote(parts.path))))
+            if parts.query:
+                target += '?' + parts.query
+            if parts.fragment:
+                target += '#' + parts.fragment
+        return f'{attr}="{escape(target, quote=True)}"'
+
+    body = markdown2.markdown(markdown, extras=['tables', 'header-ids', 'fenced-code-blocks'])
+    body = re.sub(r'(href|src)="([^"]+)"', rewrite, body)
+    return body.replace('<table>', '<div class="scroll" tabindex="0"><table>').replace('</table>', '</table></div>')
+
+
+def article(raw, rel, en):
+    # Section boundaries are shared by both READMEs. GitHub ignores the markers.
+    title, *chunks = re.split(r'<!-- (intro|cover|story|design|build|docs|sources) -->', raw)
+    blocks = {name: render(text.strip(), rel) for name, text in zip(chunks[::2], chunks[1::2])}
+    heading = render(title.split(' — ', 1)[0], rel)
+    photo = re.search(r'<img [^>]+>', blocks['build'])[0]
+    build_text = blocks['build'].replace(f'<p>{photo}</p>', '')
+    caption = 'Power amplifier board' if en else 'Плата усилителя мощности'
+    return f"""
+    <section class="hero">
+      <div><div class="eyebrow">{caption}</div>{heading}{blocks['intro']}</div>
+      <figure>{blocks['cover']}</figure>
+    </section>
+    <div class="story" id="story">
+      <section>{blocks['story']}</section>
+      <section class="design">{blocks['design']}</section>
+    </div>
+    <section class="build">
+      <figure>{photo.replace('<img ', '<img loading="lazy" ')}</figure>
+      <div>{build_text}</div>
+    </section>
+    <section class="docs" id="docs">{blocks['docs']}</section>
+    <section class="sources">{blocks['sources']}</section>"""
+
+
+def write_page(source):
+    rel = source.relative_to(ROOT).as_posix()
+    raw = source.read_text(encoding='utf-8')
+    en = '.en.md' in source.name
+    lang = 'en' if en else 'ru'
+    home = rel in ('README.md', 'README.en.md')
+    ru = link(rel.replace('.en.md', '.md'))
+    english = link(rel if en else rel[:-3] + '.en.md')
+    start = link('README.en.md' if en else 'README.md')
+    route = '' if home else start
+    title = ('Replacement power amplifier board' if en else 'Новая плата усилителя мощности') if home else ('Fabrication' if en else 'Производство')
+    title += ' · Cambridge Audio Azur 640A V1'
+    desc = ('A four-layer KiCad board for the Cambridge Audio Azur 640A V1. Build notes, interactive assembly map and fabrication files.'
+            if en else 'Как я восстановил Cambridge Audio Azur 640A V1. Четырёхслойная плата KiCad, интерактивная карта монтажа и комплект для производства.')
+    content = article(raw, rel, en) if home else render(raw, rel)
+    current = ' aria-current="page"'
+    output = f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{SITE}/doc/images/board.jpg">
+<meta property="og:image:alt" content="Cambridge Audio Azur 640A V1 · PCB · {'Illustration' if en else 'Иллюстрация'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ru" href="{ru}">
+<link rel="alternate" hreflang="en" href="{english}">
+<link rel="stylesheet" href="{BASE}/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">{'Skip to content' if en else 'Перейти к содержимому'}</a>
+<header><nav>
+<a class="brand" href="{start}"><span aria-hidden="true">◉</span> Azur 640A <small>V1</small></a>
+<a class="storylink" href="{route}#story">{'The build' if en else 'История'}</a>
+<a href="{route}#docs">{'Documentation' if en else 'Документация'}</a>
+<a class="repo" href="{REPO}">GitHub ↗</a>
+<div class="languages"><a href="{ru}" lang="ru"{'' if en else current}>RU</a><a href="{english}" lang="en"{current if en else ''}>EN</a></div>
+</nav></header>
+<main id="content" class="{'home' if home else 'technical'}">{content}</main>
+<footer><span>SSSound13 · Cambridge Audio Azur 640A V1</span><a href="{REPO}">GitHub ↗</a></footer>
+</body></html>"""
+    dest = OUT / destination(rel)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(output, encoding='utf-8')
+
 
 def build():
- if OUT.exists():shutil.rmtree(OUT)
- OUT.mkdir();shutil.copytree(ROOT/'AI/site/assets',OUT/'assets')
- for d in ['doc',PRODUCTION,PROJECT+'/archives']:
-  for source in (ROOT/d).rglob('*'):
-   if source.is_file() and source.suffix!='.md':
-    dest=OUT/destination(source.relative_to(ROOT).as_posix())
-    dest.parent.mkdir(parents=True,exist_ok=True)
-    shutil.copy2(source,dest)
- for source in (ROOT/PROJECT).glob('*.kicad_*'):
-  shutil.copy2(source,OUT/source.name)
- pages=[ROOT/'README.md',ROOT/'README.en.md',*sorted((ROOT/'doc').rglob('*.md')),*sorted((ROOT/PRODUCTION).rglob('*.md'))]
- for source in pages:
-  rel=source.relative_to(ROOT).as_posix();en='.en.md' in source.name;lang='en' if en else 'ru'
-  rendered=markdown2.markdown(source.read_text(),extras=['tables','fenced-code-blocks','header-ids','strike'])
-  title=re.search(r'<h1[^>]*>(.*?)</h1>',rendered,re.S).group(1)
-  sibling=rel.replace('.en.md','.md') if en else rel[:-3]+'.en.md'
-  if not (ROOT/sibling).exists():sibling='README.md' if en else 'README.en.md'
-  rus=link(sibling) if en else link(rel);eng=link(rel) if en else link(sibling)
-  def rewrite(m):
-   attr,value=m.group(1),html.unescape(m.group(2));parts=urlsplit(value)
-   if parts.scheme or parts.netloc:return m.group()
-   if not parts.path:return m.group()
-   path=posixpath.normpath(posixpath.join(posixpath.dirname(rel),unquote(parts.path)))
-   path=destination(path)
-   url=BASE+'/'+path+('?' + parts.query if parts.query else '')+('#'+parts.fragment if parts.fragment else '')
-   return attr+'="'+html.escape(url,quote=True)+'"'
-  rendered=re.sub(r'(href|src)="([^"]+)"',rewrite,rendered)
-  rendered=re.sub(r'<table>(.*?)</table>',r'<div class="table-wrap" tabindex="0"><table>\1</table></div>',rendered,flags=re.S)
-  labels=['Assembly','Verification','Parts list (Excel)'] if en else ['Сборка','Проверка','Перечень деталей (Excel)']
-  nav=''.join(f'<a href="{link(path)}">{label}</a>' for path,label in zip(DOCUMENTS,labels))
-  headings=re.findall(r'<h2 id="([^"]+)">(.*?)</h2>',rendered,re.S)
-  toc='<details class="toc"><summary>'+('On this page' if en else 'На этой странице')+'</summary><ul>'+''.join('<li><a href="#'+i+'">'+t+'</a></li>' for i,t in headings)+'</ul></details>' if headings else ''
-  home=rel in ['README.md','README.en.md']
-  at=rendered.find('</h1>')+5
-  if home:
-   filename=PurePosixPath(FABRICATION_ZIP).name
-   download_block=r'<p><strong><a href="[^"]*/'+re.escape(filename)+r'">([^<]+)</a></strong></p>'
-   rendered,count=re.subn(download_block,
-       lambda m:f'<div class="download-strip"><a href="{link(FABRICATION_ZIP)}" download="{filename}">{m.group(1)}</a></div>',
-       rendered,count=1)
-   if count!=1:
-    raise ValueError(f'Missing fabrication download link in {rel}')
-  else:rendered=rendered[:at]+toc+rendered[at:]
-  language=f'<div class="languages"><a href="{rus}" lang="ru" hreflang="ru"'+(' aria-current="page"' if not en else '')+'>RU</a><a href="'+eng+'" lang="en" hreflang="en"'+(' aria-current="page"' if en else '')+'>EN</a></div>'
-  output=f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(re.sub('<[^>]+>','',title))} · Cambridge 640A</title><meta name="description" content="{'Four-layer replacement main board for Cambridge Audio Azur 640A V1. PCB, BOM, assembly and fabrication files.' if en else 'Четырёхслойная основная плата Cambridge Audio Azur 640A V1. Исходники, BOM, сборка и производственные файлы.'}"><link rel="stylesheet" href="{BASE}/assets/style.css"><link rel="alternate" hreflang="ru" href="{rus}"><link rel="alternate" hreflang="en" href="{eng}"></head><body>
-<a class="skip" href="#content">{'Skip to content' if en else 'Перейти к содержимому'}</a>
-<aside class="rail"><a class="brand" href="{link('README.en.md' if en else 'README.md')}"><span>CAMBRIDGE AUDIO</span><strong>Azur 640A</strong><small>{'REPLACEMENT MAIN BOARD' if en else 'НОВАЯ ОСНОВНАЯ ПЛАТА'}</small></a><div class="edition">V1 / AP12707/6<br>4 LAYERS · THT · SAP15</div><nav class="main-nav" aria-label="{'Main navigation' if en else 'Основная навигация'}">{nav}</nav>{language}<a class="repo" href="{REPO}">SSSound13 / Cambridge_640A_PowerAmp ↗</a><details class="mobile-nav"><summary>{'Project navigation' if en else 'Разделы проекта'}</summary><nav class="main-nav">{nav}</nav></details></aside>
-<div class="page"><header class="topline"><span>{'Board assembled · first tests passed' if en else 'Плата собрана · первые испытания пройдены'}</span><a href="{REPO}">GitHub ↗</a></header><main id="content" class="article">{rendered}</main><footer class="footer">Cambridge Audio Azur 640A V1 · {'Project sources and history' if en else 'Исходники и история проекта'}: <a href="{REPO}">GitHub</a> · RU / EN</footer></div></body></html>'''
-  dest=OUT/destination(rel);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(output)
- (OUT/'.nojekyll').write_text('')
- print(f'Built {len(pages)} bilingual documentation pages in {OUT}')
-if __name__=='__main__':build()
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ROOT / 'AI/site/assets', OUT / 'assets')
+    for folder in ('doc', PRODUCTION, PROJECT + '/archives'):
+        for source in (ROOT / folder).rglob('*'):
+            if source.is_file() and source.suffix != '.md':
+                dest = OUT / destination(source.relative_to(ROOT).as_posix())
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, dest)
+    project = ROOT / PROJECT
+    with ZipFile(OUT / 'KiCad-main.zip', 'w', compression=ZIP_DEFLATED) as archive:
+        for path in sorted(project.rglob('*')):
+            rel = path.relative_to(project)
+            if not path.is_file():
+                continue
+            if rel.parts[0] in ('640A.pretty', '640A.3dshapes'):
+                archive.write(path, rel.as_posix())
+            elif len(rel.parts) == 1 and (path.suffix.startswith('.kicad_') or path.name.endswith('lib-table')):
+                archive.write(path, path.name)
+                shutil.copy2(path, OUT / path.name)
+    pages = [ROOT / 'README.md', ROOT / 'README.en.md', *sorted((ROOT / PRODUCTION).glob('README*.md'))]
+    for source in pages:
+        write_page(source)
+    (OUT / '.nojekyll').touch()
+    print(f'Built {len(pages)} documentation pages in {OUT}')
+
+
+if __name__ == '__main__':
+    build()
