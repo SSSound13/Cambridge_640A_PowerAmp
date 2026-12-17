@@ -61,7 +61,7 @@ def render(markdown, rel):
 
 def article(raw, rel, en):
     # Section boundaries are shared by both READMEs. GitHub ignores the markers.
-    title, *chunks = re.split(r'<!-- (intro|cover|story|design|build|docs|sources) -->', raw)
+    title, *chunks = re.split(r'<!-- (intro|cover|story|design|calculations|build|docs|sources) -->', raw)
     blocks = {name: render(text.strip(), rel) for name, text in zip(chunks[::2], chunks[1::2])}
     heading = render(title.split(' — ', 1)[0], rel)
     photo = re.search(r'<img [^>]+>', blocks['build'])[0]
@@ -76,6 +76,7 @@ def article(raw, rel, en):
       <section>{blocks['story']}</section>
       <section class="design">{blocks['design']}</section>
     </div>
+    <section class="calculations" id="calculations">{blocks['calculations']}</section>
     <section class="build">
       <figure>{photo.replace('<img ', '<img loading="lazy" ')}</figure>
       <div>{build_text}</div>

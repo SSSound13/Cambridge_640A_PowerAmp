@@ -52,6 +52,12 @@ img {max-width:100%;height:auto;display:block;margin:auto}
 .hero em {font-style:normal}
 .story {border-block:1px solid var(--line);padding:var(--gap) 0;display:grid;gap:var(--gap);grid-template-columns:1fr 1.25fr}
 .story section:first-child p:first-of-type {font-size:1.16em;color:var(--ink)}
+.calculations {padding:var(--gap) 0;border-bottom:1px solid var(--line)}
+.calculations p {max-width:82ch}
+.calculations td:first-child {width:50%}
+.calculations td:not(:first-child) {font-variant-numeric:tabular-nums;white-space:nowrap}
+.calculations tbody tr:nth-child(odd) {background:#f8fafc}
+.calculations p:last-child {color:var(--muted);font-size:16px}
 .build {grid-template-columns:1fr 1.8fr;max-width:1010px;margin:auto}
 .build img {aspect-ratio:3/4}
 .docs {background:var(--soft);border-top:4px solid var(--blue);padding:clamp(22px,4vw,48px)}
@@ -85,6 +91,10 @@ td:first-child {width:35%;font-weight:550}
   nav {min-height:62px;font-size:14px;gap:12px}
   .brand {font-size:18px}
   .repo {display:none}
+  .calculations table {font-size:14px}
+  .calculations th,.calculations td {padding:9px 5px}
+  .calculations td:not(:first-child) {white-space:normal}
+  .calculations td:first-child {width:44%}
   .hero,.build {grid-template-columns:1fr;padding:32px 0}
   .hero div>p:last-child {gap:8px}
   .hero div>p:last-child a {font-size:14px;padding:10px 12px}
